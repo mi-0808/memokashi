@@ -1,0 +1,1 @@
+{ "name": "メモ歌詞", "short_name": "メモ歌詞", "start_url": "/", "display": "standalone", "background_color": "#FFF6EE", "theme_color": "#FF7A2F", "icons": [{ "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml" }] }

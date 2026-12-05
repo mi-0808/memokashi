@@ -14,7 +14,7 @@
 | 確定 UI | `prototype/mock/d/` | D 案。画面の見た目の唯一の真実 |
 | 検討の履歴 | `prototype/mock/a` `prototype/mock/b` `prototype/mock/c` | 比較用の案。D 案が参照しているファイルもある |
 | 提出用資料 | `prototype/proposal/` | 企画書の HTML と PDF（D スタイル） |
-| 応募版 | `product/` | ユーザー自身がゼロから書く。今は空 |
+| 応募版 | `product/app/` | MVP。2026-12-05 にユーザーの許可を得て AI が書いた（プロトタイプを複製し、歌詞化を点数＋重み学習、保存を IndexedDB＋JSON バックアップに変更） |
 | ロゴ | `assets/logo.svg` | 波形ノート。ユーザー所有の素材なので書き換えない |
 
 ### 最重要の方針

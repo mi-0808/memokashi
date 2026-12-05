@@ -1,0 +1,157 @@
+@import './palette.css';
+/* 書体は2つの役割だけ。画面の文字＝Zen Kaku Gothic New、歌詞（入力・出力）の文字＝設定の書体（既定は Zen Old Mincho） */
+:root{--ui:"Zen Kaku Gothic New",-apple-system,"Hiragino Sans",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body,#root{height:100%}
+body{font-family:var(--ui);color:var(--ink);background:#D9D6D1;font-feature-settings:"palt"}
+button,input,select,textarea{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+ul{list-style:none}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.num{font-variant-numeric:tabular-nums}
+.app{max-width:430px;height:100dvh;margin:0 auto;position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+.body{flex:1;min-height:0;overflow-y:auto}.body::-webkit-scrollbar{display:none}
+.tap{min-height:44px;min-width:44px}
+
+/* ヘッダー：地の上に大きな見出し。帯・太線・影なし */
+.top{flex:none;padding:calc(env(safe-area-inset-top) + 18px) 20px 12px}
+.top .ttl{display:flex;align-items:center;gap:12px;min-height:48px}
+.top .tt{flex:1;min-width:0}
+.top h1{font-size:30px;font-weight:700;line-height:1.25;letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top.sm h1{font-size:22px}
+.top .sub{font-size:13px;font-weight:500;color:var(--sub-ink);margin-top:2px}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);flex:none}
+.chip{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
+.logotype{font-weight:700;letter-spacing:.02em}.logotype b{color:var(--accent);font-weight:700}
+
+/* ボタン：主はインク地×紙色文字（15.5:1）。副は線だけ */
+.btn{height:52px;padding:0 22px;border-radius:26px;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.big{width:100%}
+.btn:disabled{opacity:.35;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.label{display:block;font-size:13px;font-weight:700;color:var(--sub-ink)}
+.foot{flex:none;padding:12px 20px calc(env(safe-area-inset-bottom) + 16px);border-top:1px solid var(--line);background:var(--bg);display:flex;gap:10px}
+.sec-h{padding:18px 20px 10px;font-size:13px;font-weight:700;color:var(--sub-ink);display:flex;justify-content:space-between}
+.empty{margin:4px 20px;padding:22px;text-align:center;font-size:13px;color:var(--sub-ink);line-height:1.8}
+.note{margin:14px 20px 26px;font-size:12px;color:var(--sub-ink);line-height:1.9}
+
+/* 一覧 */
+.list{margin:0 20px 10px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.it{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px;width:100%;text-align:left}
+.it+.it{border-top:1px solid var(--line)}
+.it .t{flex:1;min-width:0}.it .t b{font-size:15px;font-weight:700;display:block}.it .t span{font-size:12px;color:var(--sub-ink)}
+.it>svg:last-child{color:var(--sub-ink)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+
+/* タブバー：線のアイコン＋文字。現在地は朱の点 */
+.tabs{flex:none;display:flex;border-top:1px solid var(--line);background:var(--bg);padding:8px 12px env(safe-area-inset-bottom)}
+.tabs button{flex:1;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding-top:4px;font-size:11px;font-weight:500;color:var(--sub-ink);position:relative}
+.tabs button.on{color:var(--ink);font-weight:700}
+.tabs button.on::after{content:"";position:absolute;bottom:6px;width:4px;height:4px;border-radius:2px;background:var(--accent)}
+.fab{position:absolute;right:20px;bottom:96px;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--ink);color:var(--on-ink);font-weight:700;font-size:16px;display:flex;align-items:center;gap:8px;box-shadow:0 6px 16px var(--shadow);z-index:3}
+
+/* ジャケット（色と図形だけ） */
+.jk{position:relative;overflow:hidden;flex:none}
+.jk i{position:absolute;display:block;left:17.5%;top:17.5%;width:65%;height:65%}
+.jk i.circle{border-radius:50%}.jk i.triangle{clip-path:polygon(50% 6%,96% 94%,4% 94%)}.jk i.square{border-radius:4%}
+/* ライブラリ */
+.row{display:flex;gap:14px;overflow-x:auto;padding:0 20px 4px}.row::-webkit-scrollbar{display:none}
+.sc{width:132px;flex:none;text-align:left}
+.sc .jk{width:132px;height:132px;border-radius:10px}
+.sc h3{font-size:14px;font-weight:700;margin-top:8px;line-height:1.35}.sc p{font-size:12px;color:var(--sub-ink)}
+/* 書く（インクの全画面） */
+.write{background:var(--ink);color:var(--on-ink)}
+.write .meta{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 14px) 20px 14px}
+.write .ib{background:transparent;border-color:var(--on-ink-line)}
+.write select{height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--on-ink-line);color:var(--on-ink);font-size:14px;font-weight:700;max-width:70%}
+.write select option{color:#1E1B17}
+.write textarea{flex:1;width:100%;padding:6px 24px;font-size:20px;line-height:1.9;color:var(--on-ink);caret-color:var(--accent);resize:none;outline:none}
+.write textarea::placeholder{color:var(--on-ink-sub)}
+.write .ft{flex:none;padding:12px 20px calc(env(safe-area-inset-bottom) + 20px);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.write .n{font-size:13px;color:var(--on-ink-sub)}
+.write .btn{background:var(--on-ink);color:var(--ink)}
+/* スプラッシュ */
+.splash{background:var(--ink);color:var(--on-ink);align-items:center;justify-content:center;gap:20px;text-align:center}
+.splash img{width:96px;height:96px}.splash h1{font-size:40px;line-height:1.1}
+.splash p{font-size:14px;color:var(--on-ink-sub);line-height:1.9}
+/* フォルダ詳細 */
+.stats{display:flex;gap:8px;margin-top:14px}
+.stats div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.stats b{display:block;font-size:20px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}.stats span{font-size:11px;color:var(--sub-ink)}
+.day{padding:16px 20px 8px;font-size:13px;font-weight:700;color:var(--sub-ink)}
+.memo{margin:0 20px 8px;padding:14px 16px}
+.memo p{font-size:16px;line-height:1.8;white-space:pre-wrap}
+.memo .m{margin-top:6px;font-size:12px;color:var(--sub-ink);font-variant-numeric:tabular-nums}
+/* 作詞 */
+.blk{margin:12px 20px 0}
+.blk h3{font-size:13px;font-weight:700;color:var(--sub-ink);margin-bottom:6px}
+.blk .zone{min-height:44px;padding-bottom:2px}
+.ln{display:flex;align-items:center;gap:8px;padding:8px 6px 8px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:6px;min-height:56px;touch-action:none}
+.ln.over{outline:2px dashed var(--accent)}
+.ln .gr{color:var(--handle);cursor:grab}
+.ln .tx{flex:1;min-width:0;font-size:16px;line-height:1.45;text-align:left}
+.ln .tx input{width:100%;font-size:16px;border-bottom:1px solid var(--ink);outline:none;padding:2px 0}
+.ln .src{display:block;font-family:var(--ui);font-size:11px;color:var(--sub-ink);margin-top:2px}
+.mo{flex:none;min-width:32px;height:26px;padding:0 6px;border-radius:13px;display:grid;place-items:center;font-size:13px;font-weight:700;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ln.pair .mo{background:var(--accent-soft);border-color:transparent}
+.ln .x{width:40px;height:44px;display:grid;place-items:center;color:var(--sub-ink)}
+.rhy{border-bottom:2px solid var(--accent)}
+/* ジャケット作成 */
+.stage{display:flex;flex-direction:column;align-items:center;padding:12px 20px 4px}
+.stage .jk{border-radius:14px;box-shadow:0 8px 22px var(--shadow)}
+.cap{margin-top:12px;text-align:center}.cap b{display:block;font-size:18px;font-weight:700}.cap span{font-size:12px;color:var(--sub-ink)}
+.grp{padding:16px 20px 0}.grp .label{margin-bottom:8px}
+.sw{display:flex;gap:10px}
+.sw button{flex:1;height:48px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(30,27,23,.15)}
+.sw button.on{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--ink)}
+.shp{display:flex;gap:10px}
+.shp button{flex:1;height:60px;border-radius:12px;background:var(--card);border:1px solid var(--line);position:relative}
+.shp button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.shp i{position:absolute;display:block;background:var(--ink);left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px}
+.inp{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:0 14px;font-size:16px;outline:none;display:block}
+.inp+.inp{margin-top:10px}.inp:focus{border-color:var(--ink)}
+/* 曲詳細：ヘッダーなし。上はインク地にジャケット */
+.hero{flex:none;background:var(--ink);padding:calc(env(safe-area-inset-top) + 64px) 20px 24px;text-align:center;color:var(--on-ink);position:relative}
+.hero .jk{width:210px;height:210px;border-radius:8px;margin:0 auto 16px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.hero h2{font-size:22px;font-weight:700}.hero p{font-size:12px;color:var(--on-ink-sub);margin-top:6px}
+.hero .ib{position:absolute;top:calc(env(safe-area-inset-top) + 12px);background:transparent;border-color:var(--on-ink-line);color:var(--on-ink)}
+.hero .l .ib{left:16px}.hero .r .ib{right:16px}
+.ly{margin:0 20px 16px;padding:22px}
+.ly h3{font-size:13px;font-weight:700;color:var(--sub-ink);margin-bottom:8px}
+.ly p{font-size:17px;line-height:2.1}.ly>div+div{margin-top:20px}
+.src-l{margin:0 20px 26px;padding:16px 18px}
+.src-l h3{font-size:13px;font-weight:700;color:var(--sub-ink);margin-bottom:4px}
+.src-l li{font-size:14px;padding:9px 0;font-variant-numeric:tabular-nums}
+.src-l li+li{border-top:1px solid var(--line)}
+.acts{display:flex;gap:10px;padding:16px 20px}.acts .btn{flex:1;padding:0 12px}
+.jk-edit{display:block;margin:0 auto;position:relative}
+.jk-edit span{position:absolute;right:-10px;bottom:6px;background:var(--on-ink);color:var(--ink);font-size:12px;font-weight:700;border-radius:14px;padding:5px 11px;display:flex;align-items:center;gap:4px}
+/* 設定 */
+.brand{margin:8px 20px 4px;padding:22px 18px;text-align:center}
+.brand img{width:52px;height:52px;display:block;margin:0 auto 10px}.brand h2{font-size:24px}
+.brand p{font-size:12px;color:var(--sub-ink);margin-top:4px}
+.setsec{padding:20px 20px 8px}
+.cardf{margin:0 20px 10px;padding:14px 16px}
+.cardf .k{font-size:12px;color:var(--sub-ink);margin-bottom:8px;line-height:1.7}
+.list .r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 16px;font-size:15px;font-weight:500;width:100%;text-align:left}
+.list .r+.r{border-top:1px solid var(--line)}
+.list .r .ch{color:var(--sub-ink)}.list small{display:block;font-size:12px;color:var(--sub-ink)}
+.tg{width:50px;height:30px;border-radius:15px;background:var(--line);position:relative;flex:none}
+.tg i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px var(--shadow);transition:left .15s}
+.tg.on{background:var(--ink)}.tg.on i{left:23px}
+.modal{position:absolute;inset:0;background:rgba(30,27,23,.5);z-index:10;display:flex;align-items:flex-end}
+.modal>div{background:var(--bg);width:100%;max-height:80%;overflow:auto;border-radius:20px 20px 0 0;padding:22px 22px calc(env(safe-area-inset-bottom) + 22px)}
+.modal h2{font-size:18px;margin-bottom:10px}.modal p{font-size:14px;line-height:1.9;color:var(--sub-ink);margin-bottom:16px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--on-ink);border-radius:20px;padding:10px 18px;font-size:13px;font-weight:700;z-index:20;white-space:nowrap}
+
+/* 歌詞（入力・出力）の文字は設定の書体 */
+.write textarea,.memo p,.ln .tx,.ln .tx input,.ly p,.cap b{font-family:var(--text-font,"Zen Old Mincho",serif)}
+
+/* 広い画面ではスマホ幅(最大430px)の枠だけを中央に出す */
+@media (min-width:520px){
+  body{display:flex;align-items:center;justify-content:center;min-height:100dvh}
+  .app{height:min(100dvh,880px);border-radius:36px;margin:0;width:430px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+}
+.memo .m em{font-style:normal}
