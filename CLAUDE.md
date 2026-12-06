@@ -64,11 +64,13 @@ cd prototype/app && npm install      # 辞書(約17MB)を public/dict へコピ�
 npm run dev                # http://localhost:5173
 npm run check              # 型チェック + ビルド + テスト。作業完了前に必ず実行
 
-# Vercel へデプロイ（検証用プロトタイプ。公開URL https://memokashi-prototype.vercel.app ）
-vercel deploy --prod --yes # プロジェクト memokashi-prototype（Minato's projects / Hobby）
+# 応募版 MVP（product/app/）も同じコマンド（npm install / dev / check）
+
+# Vercel へデプロイ（応募版 MVP。公開URL https://memokashi-prototype.vercel.app ）
+cd product/app && npx vercel deploy --prod --yes # プロジェクト memokashi-prototype（Minato's projects / Hobby）。.vercel/ はコミットしない
 ```
 
-> 公開しているのは検証用プロトタイプ。広い画面でもスマホ幅(430px)の枠だけを出す。検索には載せない(noindex)。データは各自のブラウザ内にだけ保存される。
+> 公開しているのは応募版 MVP（product/app）。2026-12-06 に検証用プロトタイプから差し替えた。プロジェクト名は旧名のまま。広い画面でもスマホ幅(430px)の枠だけを出す。検索には載せない(noindex)。データは各自のブラウザ内にだけ保存される。
 
 > kuromoji の辞書(.dat.gz)は、サーバーが `Content-Encoding: gzip` を付けるとブラウザが先に展開して読めなくなる。`vite.config.ts` の `raw-dict` プラグインで開発サーバーの `/dict` だけ外している。Vercel は付けないので追加設定なし（確認済み）。別のホスティングに移すときは要確認。
 
