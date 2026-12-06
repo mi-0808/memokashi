@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>メモ歌詞 UI 再設計 — E案・F案</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 2案を同じ部品で並べ、色と書体の変数だけ差し替える */
+.E{ /* 紙とインク */
+  --bg:#F6F3EE; --card:#FFFFFF; --ink:#1E1B17; --sub:#6B645B; --line:#E4DED5;
+  --accent:#D9472B;      /* 朱。小さな印（韻・現在地）だけに使う。地には敷かない */
+  --accent-soft:#F7E3DC; /* 朱の淡い地。音数の対のバッジ */
+  --btn:#1E1B17; --btn-ink:#F6F3EE;   /* 主ボタン：インク地に紙色の文字 15.5:1 */
+  --ui:'Zen Kaku Gothic New',sans-serif; --lyric:'Zen Old Mincho',serif;
+  --dark:#1E1B17; --dark-ink:#F6F3EE; --dark-sub:#8F877C;
+}
+.F{ /* やわらかいオレンジ（今の色を整理して残す） */
+  --bg:#FFF8F1; --card:#FFFFFF; --ink:#3A2418; --sub:#7A5A45; --line:#F0E1D3;
+  --accent:#E0600F;      /* オレンジ。印とアイコンの現在地だけ */
+  --accent-soft:#FFE6D3;
+  --btn:#3A2418; --btn-ink:#FFF8F1;   /* 主ボタン：こげ茶地にクリーム文字 13.8:1 */
+  --ui:'Zen Maru Gothic',sans-serif; --lyric:'Zen Maru Gothic',sans-serif;
+  --dark:#2B1B12; --dark-ink:#FFF1E4; --dark-sub:#A88A74;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#D9D6D1;font-family:'Zen Kaku Gothic New',sans-serif;color:#222;padding:32px}
+h1.page{font-size:22px;margin-bottom:6px} p.lead{font-size:14px;color:#555;margin-bottom:28px;max-width:900px;line-height:1.7}
+.row{display:flex;gap:28px;align-items:flex-start;margin-bottom:56px;flex-wrap:wrap}
+.meta{width:260px;font-size:13px;line-height:1.8;color:#333}
+.meta h2{font-size:20px;margin-bottom:8px} .meta dt{font-weight:700;margin-top:10px} .meta dd{color:#555}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:var(--bg);color:var(--ink);font-family:var(--ui);box-shadow:0 20px 50px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.cap{font-size:12px;color:#666;text-align:center;margin-top:10px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* ヘッダー：色の帯をやめ、地の上に大きな見出し。下線も影もなし */
+.status{height:50px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 12px}
+.hd h1{font-size:30px;font-weight:700;letter-spacing:.02em}
+.hd small{display:block;font-size:13px;color:var(--sub);font-weight:500;margin-top:2px}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.body{flex:1;overflow:hidden;padding:4px 20px 0}
+.sec{font-size:13px;font-weight:700;color:var(--sub);margin:18px 0 10px;display:flex;justify-content:space-between}
+.sec a{color:var(--ink);font-weight:500}
+.covers{display:flex;gap:14px}
+.cv{width:132px} .cv .j{width:132px;height:132px;border-radius:10px;display:grid;place-items:center}
+.cv b{display:block;font-size:14px;margin-top:8px} .cv span{font-size:12px;color:var(--sub)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.it{display:flex;align-items:center;gap:14px;padding:14px 16px;min-height:64px}
+.it+.it{border-top:1px solid var(--line)}
+.it .t{flex:1} .it .t b{font-size:15px;font-weight:700;display:block} .it .t span{font-size:12px;color:var(--sub)}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden} .bar i{display:block;height:100%;background:var(--ink)}
+/* タブバー：同じ線のアイコン＋文字。現在地はアクセント色の点 */
+.tab{display:flex;justify-content:space-around;align-items:flex-start;padding:10px 12px 30px;border-top:1px solid var(--line);background:var(--bg)}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--sub);width:72px;position:relative}
+.tab .on{color:var(--ink);font-weight:700}
+.tab .on::after{content:"";width:4px;height:4px;border-radius:2px;background:var(--accent);position:absolute;bottom:-8px}
+.fab{position:absolute;right:20px;bottom:104px;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--btn);color:var(--btn-ink);display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+/* 作詞 */
+.blk{margin-bottom:14px} .blk h3{font-size:13px;color:var(--sub);font-weight:700;margin-bottom:6px}
+.ln{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;min-height:52px}
+.ln .g{color:var(--line)} .ln .tx{flex:1;font-family:var(--lyric);font-size:16px;line-height:1.4}
+.ln .tx small{display:block;font-family:var(--ui);font-size:11px;color:var(--sub)}
+.rhy{border-bottom:2px solid var(--accent)}
+.mo{min-width:30px;height:26px;border-radius:13px;display:grid;place-items:center;font-size:13px;font-weight:700;border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.mo.p{background:var(--accent-soft);border-color:transparent}
+.foot{display:flex;gap:10px;padding:12px 20px 30px;border-top:1px solid var(--line)}
+.btn{height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:700}
+.btn.pri{background:var(--btn);color:var(--btn-ink);flex:1} .btn.sec2{border:1px solid var(--ink);color:var(--ink);padding:0 18px}
+.chip{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+/* 書く（黒い全画面） */
+.write{background:var(--dark);color:var(--dark-ink)}
+.write .hd .ib{background:transparent;border-color:rgba(255,255,255,.2);color:var(--dark-ink)}
+.write .chip{background:transparent;border-color:rgba(255,255,255,.25);color:var(--dark-ink)}
+.write .txt{flex:1;padding:10px 24px;font-family:var(--lyric);font-size:20px;line-height:1.9}
+.write .wf{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 30px}
+.write .wf span{font-size:13px;color:var(--dark-sub);font-variant-numeric:tabular-nums}
+.write .btn.pri{flex:none;padding:0 22px;background:var(--dark-ink);color:var(--dark)}
+.caret{display:inline-block;width:2px;height:22px;background:var(--accent);vertical-align:-4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- アイコンは 24px グリッド・線 1.75・角丸で統一。塗りのアイコンは使わない -->
+  <symbol id="lib" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="12" cy="12" r="3.5"/></symbol>
+  <symbol id="fold" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M5 8h10M5 12h14M5 16h8"/><path d="M19 4v4M17 6h4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="grip" viewBox="0 0 24 24"><path d="M9 7h.01M15 7h.01M9 12h.01M15 12h.01M9 17h.01M15 17h.01" stroke-width="2.5"/></symbol>
+</svg>
+
+<h1 class="page">メモ歌詞 UI 再設計 — 2案</h1>
+<p class="lead">指摘4点への対応はどちらも共通です。<b>ヘッダー</b>はオレンジの帯と太線をやめ、地の上に大きな見出しを置きます。<b>書体</b>は役割で2種に固定します（画面の文字／歌詞の文字）。<b>主ボタン</b>は濃い地に明るい文字にします（14:1 以上）。<b>アイコン</b>は 24px・線 1.75・角丸の1系統に統一します。違いは雰囲気と書体です。</p>
+
+<script>
+// 2案で同じ画面を描くため、HTML を関数で組み立てる（モック用。実装では使わない）
+const ic = (id) => `<svg class="i"><use href="#${id}"/></svg>`
+const tab = (on) => `<div class="tab">${[['lib','ライブラリ'],['fold','フォルダ'],['set','設定']].map(([k,n])=>`<div class="${k===on?'on':''}">${ic(k)}${n}</div>`).join('')}</div>`
+const lib = () => `<div class="status"></div>
+<div class="hd"><div><h1>ライブラリ</h1><small>3曲 ／ 制作中 2</small></div><div class="ib">${ic('set')}</div></div>
+<div class="body">
+ <div class="sec">最近の曲<a>すべて</a></div>
+ <div class="covers">
+  <div class="cv"><div class="j" style="background:var(--ink)"><i style="width:60px;height:60px;border-radius:50%;background:var(--accent)"></i></div><b>青になるまで</b><span>11月 ／ メモ 12</span></div>
+  <div class="cv"><div class="j" style="background:var(--accent-soft)"><i style="width:56px;height:56px;background:var(--ink);clip-path:polygon(50% 6%,96% 94%,4% 94%)"></i></div><b>なんでもない夜</b><span>10月 ／ メモ 8</span></div>
+ </div>
+ <div class="sec">制作中のフォルダ</div>
+ <div class="list">
+  <div class="it">${ic('fold')}<div class="t"><b>帰り道のこと</b><span>メモ 9 ／ 一曲まで あと3行</span><div class="bar"><i style="width:72%"></i></div></div>${ic('chev')}</div>
+  <div class="it">${ic('fold')}<div class="t"><b>はじめてのメモ</b><span>メモ 3 ／ 一曲まで あと9行</span><div class="bar"><i style="width:25%"></i></div></div>${ic('chev')}</div>
+ </div>
+</div>
+<div class="fab">${ic('pen')}書く</div>
+${tab('lib')}`
+const lyr = () => `<div class="status"></div>
+<div class="hd"><div style="display:flex;gap:12px;align-items:center"><div class="ib">${ic('back')}</div><div><h1 style="font-size:24px">作詞</h1><small>帰り道のこと ／ 9行</small></div></div><div class="chip">${ic('spark')}自動で並べる</div></div>
+<div class="body">
+ <div class="blk"><h3>1番</h3>
+  <div class="ln"><span class="g">${ic('grip')}</span><div class="tx">信号が青に<span class="rhy">変わる</span><small>11.02 のメモ</small></div><span class="mo p">8</span></div>
+  <div class="ln"><span class="g">${ic('grip')}</span><div class="tx">ふたりで黙って<span class="rhy">待った</span><small>11.04 のメモ</small></div><span class="mo p">9</span></div></div>
+ <div class="blk"><h3>サビ</h3>
+  <div class="ln"><span class="g">${ic('grip')}</span><div class="tx">なんでもない時間が<small>11.09 のメモ</small></div><span class="mo">10</span></div>
+  <div class="ln"><span class="g">${ic('grip')}</span><div class="tx">ずっと残って<span class="rhy">いた</span><small>11.12 のメモ</small></div><span class="mo">8</span></div></div>
+ <div class="blk"><h3>2番</h3>
+  <div class="ln"><span class="g">${ic('grip')}</span><div class="tx">あなたの声を思い出す<small>11.20 のメモ</small></div><span class="mo">11</span></div></div>
+</div>
+<div class="foot"><div class="btn sec2">${ic('plus')}行</div><div class="btn pri">ジャケットへ${ic('chev')}</div></div>`
+const wr = () => `<div class="status"></div>
+<div class="hd"><div class="ib">${ic('back')}</div><div class="chip">${ic('fold')}帰り道のこと${ic('down')}</div></div>
+<div class="txt">帰り道、信号が青に変わるのを<br>ふたりで黙って待っていた<br>なんでもない時間が<span class="caret"></span></div>
+<div class="wf"><span>3行 ／ 41音</span><div class="btn pri">閉じて保存</div></div>`
+for (const [k, name, notes] of [
+  ['E','E案 紙とインク',`<dt>色</dt><dd>紙色の地、インクの文字。朱は韻の下線・現在地の点など小さな印だけ。</dd><dt>書体</dt><dd>画面：Zen Kaku Gothic New<br>歌詞：Zen Old Mincho（言葉が主役に見える）</dd><dt>主ボタン</dt><dd>インク地 × 紙色文字 15.5:1</dd><dt>向き</dt><dd>大人っぽく、言葉を読ませる。オレンジの印象は消える。</dd>`],
+  ['F','F案 やわらかいオレンジ',`<dt>色</dt><dd>今のオレンジ・こげ茶を残し、オレンジは印だけに縮める。</dd><dt>書体</dt><dd>画面・歌詞とも Zen Maru Gothic（丸ゴを M PLUS より細く整ったものに）</dd><dt>主ボタン</dt><dd>こげ茶地 × クリーム文字 13.8:1</dd><dt>向き</dt><dd>親しみやすさを残す。今のブランドから地続き。</dd>`],
+]) document.write(`<div class="row"><dl class="meta"><h2>${name}</h2>${notes}</dl>
+<div><div class="phone ${k}">${lib()}</div><div class="cap">ライブラリ</div></div>
+<div><div class="phone ${k}">${lyr()}</div><div class="cap">作詞</div></div>
+<div><div class="phone ${k} write">${wr()}</div><div class="cap">書く</div></div></div>`)
+</script>
+</body>
+</html>
