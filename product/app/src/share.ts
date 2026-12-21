@@ -7,7 +7,7 @@ export const songText = (s: Song) =>
      .flatMap(([n, l]) => [`【${n as string}】`, ...(l as Song['sections']['verse1']).map((x) => x.text), ''])].join('\n').trim()
 
 /** 歌詞カードを画像にする（ジャケット + 歌詞）。画像生成AIは使わず canvas で描く */
-export async function renderCard(s: Song, family = '-apple-system, "Hiragino Sans", sans-serif'): Promise<Blob> {
+export async function renderCard(s: Song, family = '"Shippori Mincho", serif'): Promise<Blob> {
   const W = 1080, P = 90
   const secs = [['1番', s.sections.verse1], ['サビ', s.sections.chorus], ['2番', s.sections.verse2]] as const
   const lines = secs.filter(([, l]) => l.length).reduce((n, [, l]) => n + l.length + 1.4, 0)
@@ -16,7 +16,7 @@ export async function renderCard(s: Song, family = '-apple-system, "Hiragino San
   const g = c.getContext('2d')!
   // 色は palette.css の変数を読む（画像にもパレット以外の色を持ち込まないため）
   const css = getComputedStyle(document.documentElement), v = (k: string) => css.getPropertyValue(k).trim()
-  const ui = '"Zen Kaku Gothic New", sans-serif'
+  const ui = '"M PLUS Rounded 1c", sans-serif'
   g.fillStyle = v('--bg'); g.fillRect(0, 0, W, H)
   const J = 400, jx = (W - J) / 2, jy = 80
   g.fillStyle = s.bg; g.beginPath(); g.roundRect(jx, jy, J, J, 36); g.fill()

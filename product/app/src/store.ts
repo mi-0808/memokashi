@@ -8,6 +8,8 @@ export type Song = {
   id: string; folderId: string; title: string; artist: string
   bg: string; shape: Shape; shapeColor: string
   sections: Sections; memoDates: string[]; createdAt: string
+  /** ロープから外したメモ。無い曲（LP 化より前）はメモがロープに残る */
+  memoIds?: string[]
 }
 export type FontKey = 'rounded' | 'system' | 'gothic' | 'mincho'
 export type Settings = { artist: string; dark: boolean; font: FontKey; lastBackup?: string }
